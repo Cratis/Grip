@@ -50,3 +50,15 @@ jobs:
 
       - name: Build cratis/studio-eventmodelers-builder
         run: docker build --build-arg BUILDER_VERSION=ci --file Docker/eventmodelers/Dockerfile --tag cratis/studio-eventmodelers-builder:ci .
+
+      # The CLI hands the builder token over standard input only to an image that declares it can receive it.
+      - name: Check the builder token handoff label
+        run: |
+          set -euo pipefail
+          for image in cratis/builder:ci cratis/studio-axon-builder:ci cratis/studio-eventmodelers-builder:ci; do
+            handoff="$(docker image inspect --format '{{ index .Config.Labels "io.cratis.builder.handoff" }}' "$image")"
+            if [ "$handoff" != "stdin-v1" ]; then
+              echo "::error::$image does not declare io.cratis.builder.handoff=stdin-v1 (found '$handoff')."
+              exit 1
+            fi
+          done

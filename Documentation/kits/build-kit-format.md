@@ -42,10 +42,10 @@ Studio decides what gets built and settles every slice's status; see [the build 
 ### `connect`
 
 ```text
-cratis build connect --studio [<url>] --organization <name> [--name <name>] [--mcp-client-id <id>] [--force] [--no-wait]
+cratis build connect --studio [<url>] --organization <name> [--name <name>] [--force] [--no-wait]
 ```
 
-Registers the machine as a builder of an organization with a short code a maintainer approves in Studio, and waits until they do. `--studio` alone means the hosted Studio, `https://app.cratis.studio`. The builder's credential is kept in the operating system's credential store, never in the project. `--mcp-client-id` also stores the organization's MCP credential, so an agent gets Studio's tools. See [Connect a builder and approve it](https://docs.cratis.studio/developers/builders/configure/connect-and-approve).
+Registers the machine as a builder of an organization with a short code a maintainer approves in Studio, and waits until they do. `--studio` alone means the hosted Studio, `https://app.cratis.studio`. The builder's credential is kept in the operating system's credential store, never in the project. Studio's tools for an agent come from a browser sign-in; `--mcp-client-id` is deprecated and ignored. See [Connect a builder and approve it](https://docs.cratis.studio/developers/builders/configure/connect-and-approve).
 
 ### `init`
 
@@ -89,7 +89,7 @@ Connects, tells Studio what it can build, asks for work, and for every slice it 
 
 The project must be a Git repository without uncommitted changes. `--once` stops after one slice, and `Ctrl+C` stops the loop.
 
-What the builder tells Studio it can build comes from the kit: its name, its slice types (all of them without a kit), whether it builds user interfaces (`ui`), and the contract versions it shares with the CLI. Without a kit, the builder builds backends of every slice type. The CLI reads version 1 of [build orders and outcomes](https://docs.cratis.studio/developers/builders/build/orders-and-outcomes), so it does not send progress reports, and Studio lists a deleted slice in the next build of its feature instead of sending it a removal order.
+What the builder tells Studio it can build comes from the kit: its name, its slice types (all of them without a kit), whether it builds user interfaces (`ui`), and the contract versions it shares with the CLI. Without a kit, the builder builds backends of every slice type. The CLI reads versions 1, 2 and 3 of [build orders and outcomes](https://docs.cratis.studio/developers/builders/build/orders-and-outcomes), and offers Studio the ones its kit lists in `contract.versions` (version 1 when it lists none). A generator without a kit offers versions 1 and 2, so it is sent no removal order and Studio lists a deleted slice in the next build of its feature instead.
 
 With `--modeling`, the agent models on a board instead of building slices; see [Live modeling with your own agent](https://docs.cratis.studio/developers/live-modeling).
 

@@ -9,7 +9,8 @@
   "profiles": [
     "cratis/engineering/csharp",
     "cratis/documentation",
-    "cratis/specifications/dotnet"
+    "cratis/specifications/dotnet",
+    "cratis/direct"
   ],
   "languages": [
     "csharp"

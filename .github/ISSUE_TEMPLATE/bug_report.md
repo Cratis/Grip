@@ -26,11 +26,10 @@ A clear and concise description of what actually happens.
 
 ## Environment
 
-- OS: [e.g. macOS 14, Ubuntu 24.04, Windows 11]
-- Image or package: [e.g. cratis/builder 1.2.0, Cratis.Grip.Contract 1.2.0]
-- Cratis CLI version: [output of `cratis --version`]
-- Docker version, if it is an image: [output of `docker --version`]
+- OS: [e.g. Windows 11, Ubuntu 22.04, macOS 14]
+- .NET version: [e.g. 8.0.x]
+- Chronicle version: [e.g. 9.x.x]
 
 ## Additional context
 
-Add any other context, logs, or screenshots about the problem here. Never paste a credential.
+Add any other context, logs, or screenshots about the problem here.
